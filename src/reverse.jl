@@ -198,10 +198,15 @@ function panelrev(data::DataFrame, vars, dimensions; replace::Bool = false,
             "must identify a unique observation."))
     in_subset = rows === nothing ? trues(nrow(data)) :
                 rows isa Function ? rows(data) : rows
-    in_subset = Bool[coalesce(v, false) for v in in_subset]
-    length(in_subset) == nrow(data) ||
+    # as in R and Python, only logical values count (missing is false);
+    # integer vectors such as [1, 0, 1] are rejected
+    rows_ok = in_subset isa AbstractVector &&
+              all(v -> ismissing(v) || v isa Bool, in_subset) &&
+              length(in_subset) == nrow(data)
+    rows_ok ||
         throw(PanelRevError("'rows' must be nothing, a Bool vector with one " *
                             "element per row of 'data', or a function returning one."))
+    in_subset = Bool[coalesce(v, false) for v in in_subset]
     (!replace && isempty(prefix)) &&
         throw(PanelRevError("'prefix' must be a non-empty string when 'replace = false'."))
     (estimate === nothing && formula !== nothing) &&

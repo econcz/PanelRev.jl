@@ -16,5 +16,6 @@ The first release: the Julia implementation of `panelrev()` of the R package rpa
 ### Fixed
 
 - A variable of `predict` may not be a dimension variable, as in Stata's `xtrevu` and R: with `overwrite`, an `xb` named after the time variable replaced it (in Julia, it failed with an unclear message).
+- `rows`: only logical values are accepted (missing counts as false), as in R and Python; an integer vector such as `[1, 0, 1]` was taken as logical and `[2, 0, 1]` failed with an `InexactError`.
 - `predict`: for a GLM.jl generalized linear model, `xb` and `stdp` are on the scale of the linear predictor (a package extension on GLM), as R's `predict.glm()` and Stata's `xb`, not the mean response; `residuals` follow.
 

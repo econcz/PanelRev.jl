@@ -74,6 +74,16 @@ end
                                         predict = ["xb"])
     d2 = copy(D); d2.rev_invest = zeros(nrow(D))
     @test_throws PanelRevError panelrev(d2, "invest", ["company", "year"])
+    # rows: logical values only (missing counts as false), as R and Python
+    n = nrow(D)
+    for bad in (repeat([1, 0], n ÷ 2), repeat([2, 0], n ÷ 2), fill(1.0, n),
+                fill("a", n), trues(n - 1))
+        @test_throws PanelRevError panelrev(D, "invest", ["company", "year"];
+                                            rows = bad)
+    end
+    rm = Vector{Union{Bool, Missing}}(fill(true, n)); rm[2] = missing
+    r  = panelrev(D, "invest", ["company", "year"]; rows = rm)
+    @test r.data.rev_invest[2] == D.invest[2]
 end
 
 @testset "GLM xb on the link scale as R" begin
