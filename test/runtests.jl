@@ -89,4 +89,12 @@ end
     @test all(isapprox.(r.data.e, r.data.rev_y .- log(1 / 3); rtol = 1e-7))
 end
 
+@testset "prediction variables cannot be dimension variables" begin
+    d = DataFrame(id = repeat(1:2, inner = 4), t = repeat(1:4, 2),
+                  y = [1.0, 3, 2, 5, 4, 6, 8, 7])
+    @test_throws PanelRevError panelrev(d, "y", ["id", "t"]; estimate = lm,
+                                        formula = @formula(rev_y ~ 1),
+                                        predict = ["xb" => "t"], overwrite = true)
+end
+
 end

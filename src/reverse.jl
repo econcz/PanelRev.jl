@@ -139,11 +139,33 @@ values are stored as new variables named `prefix * var`.
 the reversal to a subset of the observations (Stata's `if` and `in`).
 `preestimation(data)` transforms the data; `estimate(formula, data;
 kwargs...)` estimates a model on the reversed data (e.g. `GLM.lm` with a
-`@formula`); `postestimation(data, model)` returns the data alone or `(data =
-, model = )`. `predict` adds `"xb"`, `"residuals"` and `"stdp"` (types or
+`@formula`); `postestimation(data, model)` returns the data alone or
+`(data = data, model = model)`. `predict` adds `"xb"`, `"residuals"` and `"stdp"` (types or
 `type => name` pairs); `overwrite` allows them to replace existing variables
 (Stata's `force`); `restore` reverses the outputs back to the original time
 order.
+
+# Examples
+
+Example 4 of Stata's `xtrevu`, on the first three firms of the Grunfeld data
+(`test/data/grunfeld.csv` of the repository):
+
+```julia
+using PanelRev, DataFrames, DelimitedFiles, GLM
+M, _ = readdlm("test/data/grunfeld.csv", ','; header = true)
+d = DataFrame(company = Int.(M[:, 1]), year = Int.(M[:, 2]),
+              invest = Float64.(M[:, 3]), mvalue = Float64.(M[:, 4]))
+d = d[d.company .<= 3, :]
+
+# xtrevu invest mvalue, prefix(rev_) xb(yhat) residuals(e) stdp(se) restore:
+#   regress rev_invest rev_mvalue
+r = panelrev(d, ["invest", "mvalue"], ["company", "year"]; estimate = lm,
+             formula = @formula(rev_invest ~ rev_mvalue),
+             predict = ["xb" => "yhat", "residuals" => "e", "stdp" => "se"],
+             restore = true)
+coef(r.model)                    # -65.2923, 0.1597
+r.data[1, [:yhat, :e, :se]]      # 426.2011, -108.6011, 26.6778
+```
 """
 function panelrev(data::DataFrame, vars, dimensions; replace::Bool = false,
                   prefix::AbstractString = "rev_", preestimation = nothing,
@@ -189,6 +211,10 @@ function panelrev(data::DataFrame, vars, dimensions; replace::Bool = false,
     predictions = _parse_predict(predict)
     (!isempty(predictions) && estimate === nothing) &&
         throw(PanelRevError("'predict' requires 'estimate'."))
+    clash = [v for v in last.(predictions) if v in dimensions]
+    isempty(clash) ||
+        throw(PanelRevError("Prediction variables cannot be dimension variables: " *
+                            join(clash, ", ") * "."))
     output_vars = replace ? vars : prefix .* vars
     allunique(output_vars) ||
         throw(PanelRevError("The prefix produces duplicated output variable names."))

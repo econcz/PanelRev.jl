@@ -2,7 +2,7 @@
 
 **PanelRev.jl** reverses the order of values of selected variables within every time series of a panel (a `DataFrame` in long format), either by replacing them or by creating new variables with a prefix, optionally within a subset of the observations. A model estimated on the reversed data turns forecasts into **backcasts**: its lags are leads of the original series. The package can estimate such a model in one call (e.g. with GLM.jl), add its predictions (the linear prediction, the residuals and the standard error of the prediction, as Stata's `predict`), and reverse the outputs back to the original time order.
 
-Version 1.0.0 is the Julia implementation of [pypanelrev](https://github.com/econcz/pypanelrev) 1.0.0 and corresponds to the R package [rpanelrev](https://github.com/econcz/rpanelrev) 1.1.0 and to Stata's `xtrevu`; it complements [PanelAuto.jl](https://github.com/econcz/PanelAuto.jl), whose `reverse = true` estimates every series of a panel in reverse time order. Changes between versions are listed in [CHANGELOG.md](https://github.com/econcz/PanelRev.jl/blob/main/CHANGELOG.md).
+Version 1.0.0 is the Julia implementation of [pypanelrev](https://github.com/econcz/pypanelrev) 1.0.0 and corresponds to the R package [rpanelrev](https://github.com/econcz/rpanelrev) 1.1.0 and to Stata's [`xtrevu`](https://github.com/econcz/stata-xtrevu) 1.2.0; it complements [PanelAuto.jl](https://github.com/econcz/PanelAuto.jl) (Stata: [`xtarimau`](https://github.com/econcz/stata-xtarimau) and [`xtetsu`](https://github.com/econcz/stata-xtetsu)), whose `reverse = true` estimates every series of a panel in reverse time order. Changes between versions are listed in [CHANGELOG.md](https://github.com/econcz/PanelRev.jl/blob/main/CHANGELOG.md).
 
 ## Contents
 
@@ -13,7 +13,8 @@ Version 1.0.0 is the Julia implementation of [pypanelrev](https://github.com/eco
   [2. A Subset of the Observations](#2-a-subset-of-the-observations-rows),
   [3. Estimation, Predictions and Restore](#3-estimation-predictions-and-restore),
   [4. Replacing the Variables](#4-replacing-the-variables-replace--true),
-  [5. Backcasting](#5-backcasting-a-period-before-the-sample)
+  [5. Pre- and Post-Estimation](#5-pre--and-post-estimation),
+  [6. Backcasting](#6-backcasting-a-period-before-the-sample)
 - [User Reference](#user-reference)
 - [Warnings and Troubleshooting](#warnings-and-troubleshooting)
 - [Correspondence with R, Python, Julia and Stata](#correspondence-with-r-python-julia-and-stata)
@@ -69,7 +70,7 @@ A forecast h periods after the end of the reversed series is a backcast h period
 
 ## Examples
 
-The examples use three firms of the Grunfeld investment data in `test/data/grunfeld3full.csv`.
+The examples use three firms of the Grunfeld investment data in `test/data/grunfeld3full.csv` (all ten firms are in `test/data/grunfeld.csv`, Stata's `webuse grunfeld`). Examples 3 and 6 reproduce Examples 4 and 5 of the help file of Stata's [`xtrevu`](https://github.com/econcz/stata-xtrevu) (the same coefficients, predictions and backcasts); Examples 1, 2 and 4 correspond to its Example 1 (`prefix()`, `if` and `in`, `replace`), and Example 5 to its Example 3 (pre- and post-estimation).
 
 ### 1. Quick Example
 
@@ -139,7 +140,26 @@ twice = panelrev(once, "invest", ["company", "year"]; replace = true).data
 twice.invest == d.invest      # true: reversing twice is the identity
 ```
 
-### 5. Backcasting a Period Before the Sample
+### 5. Pre- and Post-Estimation
+
+```julia
+r = panelrev(d, "invest", ["company", "year"];
+             preestimation  = x -> transform(x, :rev_invest => ByRow(log) => :log_rev),
+             postestimation = (x, m) -> transform(x, :year => ByRow(>(1950)) => :flag),
+             restore = true)
+r.info[:restored]
+```
+
+```text
+3-element Vector{String}:
+ "rev_invest"
+ "log_rev"
+ "flag"
+```
+
+`preestimation(data)` returns the transformed data; `postestimation(data, model)` returns the data alone or a named tuple `(data = …, model = …)`. With `restore = true`, the variables they add are reversed back as well.
+
+### 6. Backcasting a Period Before the Sample
 
 ```julia
 d1 = DataFrame(company = Int.(M[:, 1]), year = Int.(M[:, 2]),
