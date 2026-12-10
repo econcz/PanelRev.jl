@@ -20,7 +20,7 @@ Version 1.0.0 is the Julia implementation of [pypanelrev](https://github.com/eco
 - [Correspondence with R, Python, Julia and Stata](#correspondence-with-r-python-julia-and-stata)
 - [Limitations](#limitations)
 - [What's New in 1.0.0](#whats-new-in-100)
-- [Citing](#citing) · [Acknowledgements](#acknowledgements) · [License](#license)
+- [Citing](#citing) · [Acknowledgments](#acknowledgments) · [License](#license)
 
 ## Installation
 
@@ -297,7 +297,7 @@ The first release, the Julia implementation of pypanelrev 1.0.0 (`panelrev()` of
 
 Bolotov, I. (2026). *PanelRev.jl: Reverse the Order of Values of Time Series and Multidimensional Panels*. Julia package version 1.0.0. <https://github.com/econcz/PanelRev.jl>
 
-## Acknowledgements
+## Acknowledgments
 
 The port of rpanelrev — code, tests and documentation — was prepared with the assistance of Claude (Anthropic), an AI assistant.
 
