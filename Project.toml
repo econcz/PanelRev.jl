@@ -1,0 +1,30 @@
+name = "PanelRev"
+uuid = "8d4a2f61-5c3e-4b9a-a7f2-1e6c0d93b5a4"
+authors = ["Ilya Bolotov <29724411+econcz@users.noreply.github.com>"]
+version = "1.0.0"
+
+[deps]
+DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+SpecialFunctions = "276daf66-3868-5448-9aa4-cd146d93841b"
+StatsAPI = "82ae8749-77ed-4fe6-ae5f-f523153014b0"
+
+[weakdeps]
+GLM = "38e38edf-8417-5370-95a0-9cbb8c7f171a"
+
+[extensions]
+PanelRevGLMExt = "GLM"
+
+[compat]
+DataFrames = "1"
+GLM = "1"
+SpecialFunctions = "2"
+StatsAPI = "1"
+julia = "1.10"
+
+[extras]
+DelimitedFiles = "8bb1440f-4735-579b-a4ab-409b98df4dab"
+GLM = "38e38edf-8417-5370-95a0-9cbb8c7f171a"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["DelimitedFiles", "GLM", "Test"]
