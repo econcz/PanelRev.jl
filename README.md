@@ -2,7 +2,7 @@
 
 **PanelRev.jl** reverses the order of values of selected variables within every time series of a panel (a `DataFrame` in long format), either by replacing them or by creating new variables with a prefix, optionally within a subset of the observations. A model estimated on the reversed data turns forecasts into **backcasts**: its lags are leads of the original series. The package can estimate such a model in one call (e.g. with GLM.jl), add its predictions (the linear prediction, the residuals and the standard error of the prediction, as Stata's `predict`), and reverse the outputs back to the original time order.
 
-Version 1.0.0 is the Julia implementation of [pypanelrev](https://github.com/econcz/pypanelrev) 1.0.0 and corresponds to the R package [rpanelrev](https://github.com/econcz/rpanelrev) 1.1.0 and to Stata's [`xtrevu`](https://github.com/econcz/stata-xtrevu) 1.2.0; it complements [PanelAuto.jl](https://github.com/econcz/PanelAuto.jl) (Stata: [`xtarimau`](https://github.com/econcz/stata-xtarimau) and [`xtetsu`](https://github.com/econcz/stata-xtetsu)), whose `reverse = true` estimates every series of a panel in reverse time order. Changes between versions are listed in [CHANGELOG.md](https://github.com/econcz/PanelRev.jl/blob/main/CHANGELOG.md).
+Version 1.1.0 is the Julia implementation of [pypanelrev](https://github.com/econcz/pypanelrev) 1.1.0 and corresponds to the R package [rpanelrev](https://github.com/econcz/rpanelrev) 1.1.0 and to Stata's [`xtrevu`](https://github.com/econcz/stata-xtrevu) 1.2.0; it complements [PanelAuto.jl](https://github.com/econcz/PanelAuto.jl) (Stata: [`xtarimau`](https://github.com/econcz/stata-xtarimau) and [`xtetsu`](https://github.com/econcz/stata-xtetsu)), whose `reverse = true` estimates every series of a panel in reverse time order. Changes between versions are listed in [CHANGELOG.md](https://github.com/econcz/PanelRev.jl/blob/main/CHANGELOG.md).
 
 ## Contents
 
@@ -19,7 +19,7 @@ Version 1.0.0 is the Julia implementation of [pypanelrev](https://github.com/eco
 - [Warnings and Troubleshooting](#warnings-and-troubleshooting)
 - [Correspondence with R, Python, Julia and Stata](#correspondence-with-r-python-julia-and-stata)
 - [Limitations](#limitations)
-- [What's New in 1.0.0](#whats-new-in-100)
+- [What's New in 1.1.0](#whats-new-in-110)
 - [Citing](#citing) · [Acknowledgments](#acknowledgments) · [License](#license)
 
 ## Installation
@@ -269,7 +269,7 @@ further keyword arguments of `estimate`.
 
 ## Correspondence with R, Python, Julia and Stata
 
-| Feature | R (rpanelrev 1.1.0) | Python (pypanelrev 1.0.0) | Julia (PanelRev.jl 1.0.0) | Stata (xtrevu 1.2.0) |
+| Feature | R (rpanelrev 1.1.0) | Python (pypanelrev 1.1.0) | Julia (PanelRev.jl 1.1.0) | Stata (xtrevu 1.2.0) |
 |---|---|---|---|---|
 | reverse within panels | `panelrev(data, vars, dimensions)` | `panelrev(data, vars, dimensions)` | `panelrev(data, vars, dimensions)` | `xtrevu varlist` (after `xtset`) |
 | new variables / in place | `prefix`, `replace` | `prefix`, `replace` | `prefix`, `replace` | `prefix()`, `replace` |
@@ -289,13 +289,13 @@ On three firms of the Grunfeld data, the reversed variables, the coefficients of
 - The residuals need a two-sided StatsModels formula with a column on the left-hand side.
 - Unlike R, the dimensions are not read from a panel type and must be given.
 
-## What's New in 1.0.0
+## What's New in 1.1.0
 
-The first release, the Julia implementation of pypanelrev 1.0.0 (`panelrev()` of the R package rpanelrev 1.1.0 and Stata's `xtrevu`). See [CHANGELOG.md](https://github.com/econcz/PanelRev.jl/blob/main/CHANGELOG.md).
+The first release, the Julia implementation of pypanelrev 1.1.0 (`panelrev()` of the R package rpanelrev 1.1.0 and Stata's `xtrevu`). See [CHANGELOG.md](https://github.com/econcz/PanelRev.jl/blob/main/CHANGELOG.md).
 
 ## Citing
 
-Bolotov, I. (2026). *PanelRev.jl: Reverse the Order of Values of Time Series and Multidimensional Panels*. Julia package version 1.0.0. <https://github.com/econcz/PanelRev.jl>
+Bolotov, I. (2026). *PanelRev.jl: Reverse the Order of Values of Time Series and Multidimensional Panels*. Julia package version 1.1.0. <https://github.com/econcz/PanelRev.jl>
 
 ## Acknowledgments
 

@@ -7,7 +7,7 @@ prefixed names, within a subset of the observations; optionally estimate a
 model on the reversed data (forecasts become backcasts), add its predictions
 and reverse the outputs back to the original time order.
 
-The Julia implementation of pypanelrev 1.0.0, corresponding to the R package
+The Julia implementation of pypanelrev 1.1.0, corresponding to the R package
 rpanelrev 1.1.0 and Stata's xtrevu; see [`panelrev`](@ref).
 """
 module PanelRev
