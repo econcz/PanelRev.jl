@@ -152,7 +152,7 @@ Example 4 of Stata's `xtrevu`, on the first three firms of the Grunfeld data
 
 ```julia
 using PanelRev, DataFrames, DelimitedFiles, GLM
-M, _ = readdlm("test/data/grunfeld.csv", ','; header = true)
+M, _ = readdlm(joinpath(pkgdir(PanelRev), "test", "data", "grunfeld.csv"), ','; header = true)
 d = DataFrame(company = Int.(M[:, 1]), year = Int.(M[:, 2]),
               invest = Float64.(M[:, 3]), mvalue = Float64.(M[:, 4]))
 d = d[d.company .<= 3, :]

@@ -1,0 +1,9 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+PanelRev = "8d4a2f61-5c3e-4b9a-a7f2-1e6c0d93b5a4"
+
+[sources]
+PanelRev = {path = ".."}
+
+[compat]
+Documenter = "1"
