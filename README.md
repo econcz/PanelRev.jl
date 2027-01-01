@@ -16,6 +16,14 @@ Pkg.add("PanelRev")
 Pkg.add(["DataFrames", "DelimitedFiles"])  # for the example
 ```
 
+Alternatively, run `conda install -c ilyabolotov julia-panelrev`, start Julia from that environment and add the source to your project:
+
+```julia
+using Pkg
+p = joinpath(ENV["CONDA_PREFIX"], "share", "julia", "panelrev")
+Pkg.develop([PackageSpec(path = joinpath(p, x)) for x in ["PanelRev"]])
+```
+
 ## Example
 
 Reverse investment within each of three firms in the Grunfeld data:
@@ -33,3 +41,17 @@ first(r.data, 3)  # compare invest with rev_invest
 ## Documentation
 
 [Manual](https://econcz.github.io/PanelRev.jl/dev/) · [Examples](https://econcz.github.io/PanelRev.jl/dev/examples/) · [User reference](https://econcz.github.io/PanelRev.jl/dev/reference/) · [API](https://econcz.github.io/PanelRev.jl/dev/api/) · [Citation and license](https://econcz.github.io/PanelRev.jl/dev/citing/)
+
+## Other Languages
+
+PanelRev.jl is a port of the R package [rpanelrev](https://github.com/econcz/rpanelrev). The same procedure is available in Python ([pypanelrev](https://github.com/econcz/pypanelrev)) and Stata ([`xtrevu`](https://github.com/econcz/stata-xtrevu)).
+
+## Citing
+
+Bolotov, I. (2026). *PanelRev.jl: Reverse the Order of Values of Time Series and Multidimensional Panels*. Julia package. <https://github.com/econcz/PanelRev.jl>
+
+Please also name the version you used (`pkgversion(PanelRev)`). The references to the methods are on the page [Citation and license](https://econcz.github.io/PanelRev.jl/dev/citing/).
+
+## License
+
+MIT © Ilya Bolotov. See [LICENSE](LICENSE).
